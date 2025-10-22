@@ -1,0 +1,454 @@
+Desenvolver um aplicativo em React Native com typescript sem utilizar expo e que permita realizar o cadastro de um plano de contas.
+
+O app deve permitir inclusão e exclusão de registros, sendo estes salvos no próprio device (sem backend).  O aplicativo terá uma tela principal com a listagem do plano de contas, um campo para pesquisa de nome de conta, um botão de adicionar
+
+Também deverá ser implementado testes unitários.
+
+Use o exemplo em json para compreender a estrutura dos dados, mas siga rigorosamente as regras a seguir. 
+
+{
+  "plano_de_contas": [
+    {
+      "codigo": "1",
+      "nome": "Receitas",
+      "tipo": "Receita",
+      "aceita_lancamentos": false,
+      "subcontas": [
+        {
+          "codigo": "1.1",
+          "nome": "Taxa condominial",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.2",
+          "nome": "Reserva de dependência",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.3",
+          "nome": "Multas",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.4",
+          "nome": "Juros",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.5",
+          "nome": "Multa condominial",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.6",
+          "nome": "Água",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.7",
+          "nome": "Gás",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.8",
+          "nome": "Luz e energia",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.9",
+          "nome": "Fundo de reserva",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.10",
+          "nome": "Fundo de obras",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.11",
+          "nome": "Correção monetária",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.12",
+          "nome": "Transferência entre contas",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.13",
+          "nome": "Pagamento duplicado",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.14",
+          "nome": "Cobrança",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.15",
+          "nome": "Crédito",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.16",
+          "nome": "Água mineral",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.17",
+          "nome": "Estorno taxa de resgate",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.18",
+          "nome": "Acordo",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "1.19",
+          "nome": "Honorários",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        }
+      ]
+    },
+    {
+      "codigo": "2",
+      "nome": "Despesas",
+      "tipo": "Despesa",
+      "aceita_lancamentos": false,
+      "subcontas": [
+        {
+          "codigo": "2.1",
+          "nome": "Com pessoal",
+          "tipo": "Despesa",
+          "aceita_lancamentos": false,
+          "subcontas": [
+            {
+              "codigo": "2.1.1",
+              "nome": "Salário",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.1.2",
+              "nome": "Adiantamento salarial",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.1.3",
+              "nome": "Hora extra",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.1.4",
+              "nome": "Férias",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.1.5",
+              "nome": "13º salário",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.1.6",
+              "nome": "Adiantamento 13º salário",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.1.7",
+              "nome": "Adicional de função",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.1.8",
+              "nome": "Aviso prévio",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.1.9",
+              "nome": "INSS",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.1.10",
+              "nome": "FGTS",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.1.11",
+              "nome": "PIS",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.1.12",
+              "nome": "Vale refeição",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.1.13",
+              "nome": "Vale transporte",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.1.14",
+              "nome": "Cesta básica",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.1.15",
+              "nome": "Acordo trabalhista",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            }
+          ]
+        },
+        {
+          "codigo": "2.2",
+          "nome": "Mensais",
+          "tipo": "Despesa",
+          "aceita_lancamentos": false,
+          "subcontas": [
+            {
+              "codigo": "2.2.1",
+              "nome": "Energia elétrica",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.2.2",
+              "nome": "Água e esgoto",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.2.3",
+              "nome": "Taxa de administração",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.2.4",
+              "nome": "Gás",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.2.5",
+              "nome": "Seguro obrigatório",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.2.6",
+              "nome": "Telefone",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.2.7",
+              "nome": "Softwares e aplicativos",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            }
+          ]
+        },
+        {
+          "codigo": "2.3",
+          "nome": "Manutenção",
+          "tipo": "Despesa",
+          "aceita_lancamentos": false,
+          "subcontas": [
+            {
+              "codigo": "2.3.1",
+              "nome": "Elevador",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.3.2",
+              "nome": "Limpeza e conservação",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.3.3",
+              "nome": "Jardinagem",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            }
+          ]
+        },
+        {
+          "codigo": "2.4",
+          "nome": "Diversas",
+          "tipo": "Despesa",
+          "aceita_lancamentos": false,
+          "subcontas": [
+            {
+              "codigo": "2.4.1",
+              "nome": "Honorários de advogado",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.4.2",
+              "nome": "Xerox",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.4.3",
+              "nome": "Correios",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.4.4",
+              "nome": "Despesas judiciais",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.4.5",
+              "nome": "Multas",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.4.6",
+              "nome": "Juros",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            },
+            {
+              "codigo": "2.4.7",
+              "nome": "Transferência entre contas",
+              "tipo": "Despesa",
+              "aceita_lancamentos": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "3",
+      "nome": "Despesas bancárias",
+      "tipo": "Despesa",
+      "aceita_lancamentos": false,
+      "subcontas": [
+        {
+          "codigo": "3.1",
+          "nome": "Registro de boletos",
+          "tipo": "Despesa",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "3.2",
+          "nome": "Processamento de boletos",
+          "tipo": "Despesa",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "3.3",
+          "nome": "Registro e processamento de boletos",
+          "tipo": "Despesa",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "3.4",
+          "nome": "Resgates",
+          "tipo": "Despesa",
+          "aceita_lancamentos": true
+        }
+      ]
+    },
+    {
+      "codigo": "4",
+      "nome": "Outras receitas",
+      "tipo": "Receita",
+      "aceita_lancamentos": false,
+      "subcontas": [
+        {
+          "codigo": "4.1",
+          "nome": "Rendimento de poupança",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        },
+        {
+          "codigo": "4.2",
+          "nome": "Rendimento de investimentos",
+          "tipo": "Receita",
+          "aceita_lancamentos": true
+        }
+      ]
+    }
+  ]
+}  
+
+		A tela de cadastro deve permitir selecionar a conta pai e ao fazer isso você deve automaticamente sugerir o código da filha que será cadastrada Ex.: Criando uma conta filha de “2.2ˮ você irá sugerir o código “2.2.8ˮ se a maior filha for a “2.2.7ˮ. Sempre use a lógica do maior + 1);  
+		●  O código deverá ser sugerido a pessoa usuária mas ela pode atualizar conforme sua necessidade; 
+		●  A conta que aceita lançamentos não pode ter filhas; 
+		●  A conta que não aceita lançamento pode ser pai de outras contas; 
+		●  Os códigos não podem se repetir; 
+		●  As contas devem, obrigatoriamente, ser do mesmo tipo que seu pai quando este for informado; 
+		●  O maior código possível é “999ˮ independente do nível que você está. Então o código “9.9.999ˮ é um código válido e “9.9.1000ˮ não; 
+		●  Se você já possui o código “9.9.999ˮ e precisa criar mais uma filha da conta “9.9ˮ você deverá: alterar o pai informado para “9ˮ e sugerir o próximo código válido. 
+
+Cenário 1
+Diante do cenário onde já existam as contas abaixo em JSON:
+
+Se o usuário selecionar o pai “1.2ˮ a aplicação deve:
+●  Buscar o maior filho que é a conta “1.2.5ˮ; 
+●  Somar +1 no final e sugerir o código “1.2.6ˮ; 
+
+Cenário 2
+Se o usuário selecionar o pai “1.2ˮ a aplicação deve:
+●  Buscar o maior filho que é a conta “1.2.999“; 
+●  Entender que a conta pai “1.2ˮ não pode mais ter filhos pois  já possui um filho de código 999; 
+●  Voltar um nível no pai, trocando para a conta “1ˮ e sugerir o código “1.3ˮ. 
+
+
+Você não precisa implementar a edição da conta, mas permita que a pessoa usuária possa visualizar a conta criada exibindo as informações preenchidas no cadastro. 
+
+Faça comentários no código em PT-BR de modo a facilitar a manutenção do código futuramente.
+
+Organize o projeto seguindo boas práticas do clean Code. 
+Separação clara de responsabilidades.
+Uso de tipagem forte.
+Modularização do código
+
+
+
+
