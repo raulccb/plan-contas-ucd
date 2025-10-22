@@ -18,14 +18,14 @@ interface AccountItemProps {
 
 export const AccountItem: React.FC<AccountItemProps> = ({account, level}) => {
   const {theme} = useTheme();
-  const {deleteAccount} = useAccounts();
+  const {accounts, deleteAccount} = useAccounts();
   const [expanded, setExpanded] = useState(false);
 
   const hasChildren = account.subcontas && account.subcontas.length > 0;
 
   const handleDelete = () => {
     const {canDelete, reason} = AccountService.canDeleteAccount(
-      [],
+      accounts,
       account.codigo,
     );
 
